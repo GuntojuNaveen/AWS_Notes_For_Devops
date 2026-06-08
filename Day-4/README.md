@@ -22,44 +22,102 @@ The following features help you configure a VPC to provide the connectivity that
 
 Virtual private clouds (VPC)
 
-    A VPC is a virtual network that closely resembles a traditional network that you'd operate in your own data center. After you create a VPC, you can add subnets.
+    A VPC is a logically isolated virtual network dedicated to your AWS account, the purpose of vpc is to Provide secure, customizable networking for AWS resources like EC2, RDS, and Load Balancers
+    
 Subnets
 
-    A subnet is a range of IP addresses in your VPC. A subnet must reside in a single Availability Zone. After you add subnets, you can deploy AWS resources in your VPC.
+    1. A subnet is a smaller section inside a VPC.
+    2. It divides the VPC’s IP range into smaller parts.
+    3. Each subnet is tied to one Availability Zone.
+    
+    You usually create:
+    4. Public subnet → for resources that need internet access.
+    5. Private subnet → for resources that stay internal only.
+
 IP addressing
 
-    You can assign IP addresses, both IPv4 and IPv6, to your VPCs and subnets. You can also bring your public IPv4 and IPv6 GUA addresses to AWS and allocate them to resources in your VPC, such as EC2 instances, NAT gateways, and Network Load Balancers.
+    1. IP addressing means assigning numbers to devices/resources so they can communicate.
+    2. In AWS VPC, you define an IP range (CIDR block) when creating the VPC.
+    
+    Example: 10.0.0.0/16 → gives you many IPs to use inside the VPC.
+    3. Each subnet gets a portion of that range.
+    4. AWS supports both IPv4 and IPv6.
+    5. You can also use Elastic IPs for public access (fixed IPs that don’t change).
 
 Network Access Control List (NACL)
 
-    A Network Access Control List is a stateless firewall that controls inbound and outbound traffic at the subnet level. It operates at the IP address level and can allow or deny traffic based on rules that you define. NACLs provide an additional layer of network security for your VPC.
-   
+    1. Works at the subnet level.
+    2. Controls traffic entering and leaving the subnet.
+    3. Rules are stateless → you must explicitly allow both inbound and outbound traffic.
+    4. Useful for an extra layer of security beyond security groups.
+    
 Security Group
 
-    A security group acts as a virtual firewall for instances (EC2 instances or other resources) within a VPC. It controls inbound and outbound traffic at the instance level. Security groups allow you to define rules that permit or restrict traffic based on protocols, ports, and IP addresses.  
+    1. Works at the instance level (attached to EC2, RDS, etc.).
+    2. Acts like a firewall for each resource.
+    3. Controls inbound and outbound traffic.
+    4. Rules are stateful → if you allow inbound traffic, the response is automatically allowed outbound.
 
 Routing
 
-    Use route tables to determine where network traffic from your subnet or gateway is directed.
-Gateways and endpoints
+    1. Routing decides where traffic goes inside the VPC.
+    2. Managed using Route Tables.
+    3. Each subnet is linked to a route table.
+    
+    Routes can point to:
+    4. Local VPC (default)
+    5. Internet Gateway (for public access)
+    6. NAT Gateway (for private subnet outbound access)
+    7. Peering connections / Transit Gateway (for connecting other VPCs or networks)
 
-    A gateway connects your VPC to another network. For example, use an internet gateway to connect your VPC to the internet. Use a VPC endpoint to connect to AWS services privately, without the use of an internet gateway or NAT device.
+Gateways 
+
+    1. Internet Gateway (IGW): Connects your VPC to the internet.
+    2. NAT Gateway: Lets private subnets go out to the internet securely.
+    3. VPN Gateway: Connects your AWS VPC to your on‑premises network using a secure tunnel.
+
+Endpoints
+
+    Allow your VPC to connect privately to AWS services (like S3, DynamoDB) without using the internet.
+    Two types:
+    1. Interface Endpoints (via ENI).
+    2. Gateway Endpoints (for S3/DynamoDB).
+
 Peering connections
 
-    Use a VPC peering connection to route traffic between the resources in two VPCs.
+    1. Connect two VPCs directly so they can talk to each other using private IPs.
+    2. Useful when you want resources in different VPCs to communicate.
+    3. No transitive routing (only between the two VPCs).
+    
 Traffic Mirroring
 
-    Copy network traffic from network interfaces and send it to security and monitoring appliances for deep packet inspection.
+    1. Captures and copies network traffic from ENIs (Elastic Network Interfaces).
+    2. Used for monitoring, troubleshooting, or security analysis.
+
 Transit gateways
 
-    Use a transit gateway, which acts as a central hub, to route traffic between your VPCs, VPN connections, and AWS Direct Connect connections.
+    1. A central hub to connect multiple VPCs and on‑premises networks.
+    2. Simplifies complex networking compared to multiple peering connections.
+    3. Supports transitive routing (VPC A → TGW → VPC B).
+
 VPC Flow Logs
 
-    A flow log captures information about the IP traffic going to and from network interfaces in your VPC.
+    1. Records information about IP traffic going in and out of your VPC, subnets, or ENIs.
+    2. Useful for monitoring, troubleshooting, and security audits.
+
 VPN connections
 
-    Connect your VPCs to your on-premises networks using AWS Virtual Private Network (AWS VPN).
+    1. Secure tunnels between your AWS VPC and your on‑premises network.
+    2. Uses IPSec encryption.
+    3. Enables hybrid cloud setups.
 
+NAT Gateway
+    
+    A NAT Gateway (Network Address Translation Gateway) is a managed AWS service that lets resources in a private subnet connect to the internet or other AWS services, while keeping them hidden from incoming internet traffic.
+    How It Works
+    1. Private subnet resources send traffic to the NAT Gateway.
+    2. NAT Gateway translates their private IPs into its own public IP.
+    3. Traffic goes out to the internet.
 
 ## Resources 
 
