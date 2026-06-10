@@ -61,4 +61,4 @@ It helps connect domain names (like `example.com`) to AWS resources (like EC2, S
 
 ## 📊 Route 53 Architecture
 
-![Route 53 Architecture](images/Copilot_20260610_222445.png)
+![Aws-zero-to-hero-notes](../images/Copilot_20260610_222445.png)
