@@ -22,6 +22,8 @@
 - Supports profiles for multiple accounts
 - Integrates with shell scripting
 
+![Aws-zero-to-hero-notes](../images/Copilot_20260704_221433.png))
+
 **Examples:**
 ```
 # List all S3 buckets
@@ -32,6 +34,40 @@ aws ec2 run-instances --image-id ami-123456 --count 1 --instance-type t2.micro
 
 # Deploy a CloudFormation stack
 aws cloudformation create-stack --stack-name MyStack --template-body file://template.yaml
+```
+
+## ⚙️ Configuring AWS CLI on Linux
+
+### Step 1: Install AWS CLI
+Download and install AWS CLI v2:
+```bash
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+unzip awscliv2.zip
+sudo ./aws/install
+```
+### Verify installation:
+```
+aws --version
+```
+
+
+## aws configure
+
+You will be prompted to enter:
+
+```
+AWS Access Key ID
+
+AWS Secret Access Key
+
+Default region name (e.g., us-east-1)
+
+Default output format (json, table, or text)
+```
+### Test AWS CLI
+Run a simple command to confirm connectivity:
+```
+aws s3 ls
 ```
 
 ## 🔹 Terraform
