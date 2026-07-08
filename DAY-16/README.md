@@ -146,4 +146,6 @@ CloudWatch helps identify underutilized resources.
 
 ### Example:  
 Monthly AWS Cost > $500 → Trigger SNS notification
+
+----
 ![cloud-watch-image](../images/cloudwatch.png)
