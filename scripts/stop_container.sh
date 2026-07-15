@@ -1,5 +1,5 @@
 #!/bin/bash
 set -e
 
-# Stop the running container (if any)
-echo "Hi"
+# List running containers and stop them by ID
+docker ps -q | xargs -r docker stop
