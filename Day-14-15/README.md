@@ -29,7 +29,7 @@ In this step, we'll create an AWS CodePipeline to automate the continuous integr
 - Continue configuring the pipeline stages, such as deploying your application using AWS Elastic Beanstalk or any other suitable deployment option.
 - Review the pipeline configuration and click on the "Create pipeline" button to create your AWS CodePipeline.
 
-Awesome job! We now have our pipeline ready to roll. Let's move on to the next step to set up AWS CodeBuild.
+Awesome  job! We now have our pipeline ready to roll. Let's move on to the next step to set up AWS CodeBuild.
 
 ## Configure AWS CodeBuild
 
