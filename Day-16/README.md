@@ -149,3 +149,7 @@ Monthly AWS Cost > $500 → Trigger SNS notification
 
 ----
 ![cloud-watch-image](../images/cloudwatch.png)
+
+![cloud-watch-image](../images/cpuscreen.png)
+
+![cloud-watch-image](../images/alaram_screen.png)
