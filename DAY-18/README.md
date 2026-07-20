@@ -12,7 +12,7 @@ The Lambda function fetches all EBS snapshots owned by the same account ('self')
 
 - Create an EC2 instance and take a snapshot of its attached volume.
 
-  ![EC2 Snapshot Demo](images/snapshot1.png)
+  ![EC2 Snapshot Demo](../images/snapshot1.png)
   
 - Deploy a Lambda function:
 - Create a new AWS Lambda function.
@@ -21,14 +21,14 @@ The Lambda function fetches all EBS snapshots owned by the same account ('self')
 - Increase the timeout to 10 seconds in the Lambda configuration tab.
 - At this stage, errors will occur because the Lambda execution role does not yet have permissions to describe snapshots.
 
-  ![EC2 Snapshot Demo](images/snapshot2.png)
+  ![EC2 Snapshot Demo](../images/snapshot2.png)
 
 ## Add IAM permissions:
 - In the Lambda permissions section, locate the IAM role.
 - Attach policies that allow DescribeSnapshots and DeleteSnapshots.
 - Run the test again. You will now see an UnauthorizedOperation error when calling the DescribeInstances operation.
 
-  ![EC2 Snapshot Demo](images/snapshot3.png)
+  ![EC2 Snapshot Demo](../images/snapshot3.png)
 
 ## Update EC2 role permissions:
 - Attach DescribeVolumes and DescribeInstances permissions to the EC2 role created earlier.
@@ -38,7 +38,7 @@ The Lambda function fetches all EBS snapshots owned by the same account ('self')
 - Terminating the instance also removes the associated volume.
 - Run the test again. This time, the snapshot will be deleted successfully.
 
-   ![EC2 Snapshot Demo](images/snapshot4.png)
+   ![EC2 Snapshot Demo](../images/snapshot4.png)
 ****
 ## Alternative scenario:
 - Create a standalone volume and take a snapshot of it.
