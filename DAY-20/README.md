@@ -14,7 +14,9 @@ ECR is AWS's alternative to Docker Hub.
 ## 2. Why Do We Need ECR?
 When we create Docker images, we need a place to store them.
 ### Example:
+```
 Developer --> Build Docker Image --> Store Image
+```
 
 ## Possible registries:
 - Docker Hub
