@@ -87,6 +87,8 @@ To pull and use the Docker images from ECR on another system or AWS service, fol
 docker pull <your-aws-account-id>.dkr.ecr.<your-region>.amazonaws.com/<your-repository-name>:<tag>
 ```
 
+![ecr_image](../images/ecr_pic.png)
+
 ## 6. Cleaning Up Resources
 As good practice, remember to clean up resources that you no longer need to avoid unnecessary costs. To delete an ECR repository:
 
