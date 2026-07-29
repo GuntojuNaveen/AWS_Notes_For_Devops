@@ -66,6 +66,16 @@ Now, let's get our hands dirty and set up CloudFront on AWS!
 
 That's it! Your content is now being delivered through CloudFront.
 
+![cloud](../images/cloufront1.png)
+
+![cloud](../images/cloufront2.png)
+
+![cloud](../images/cloudfront3.png)
+
+![cloud](../images/cloudfront4.png)
+
+![cloud](../images/cloudfront5.png)
+
 ## 6. Use Cases and Scenarios
 
 ### Scenario 1: E-Commerce Website
