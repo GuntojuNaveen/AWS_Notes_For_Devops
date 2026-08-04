@@ -125,6 +125,8 @@ Use the ECS CLI or the AWS Management Console to deploy the service.
 
 Monitor your ECS service using AWS CloudWatch metrics and logs.
 
+![alt](../images/task_defination.png)
+
 ## 8. Conclusion
 
 In conclusion, AWS ECS offers a robust and user-friendly platform for deploying and managing containerized applications. We covered the fundamentals of ECS, compared it with its alternatives, discussed its pros and cons, and walked through the installation, configuration, and deployment of a sample application.
