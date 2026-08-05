@@ -242,3 +242,5 @@ Infrastructure created automatically through Terraform
 |----------|----------|
 | `terraform plan` | Shows the execution plan and previews the changes Terraform will make. |
 | `terraform apply` | Creates, updates, or deletes infrastructure based on the Terraform configuration. |
+**************
+![image](terraform_image.png)
