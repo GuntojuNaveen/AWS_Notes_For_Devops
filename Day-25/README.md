@@ -139,6 +139,8 @@ Step 4: Monitor and Alert
 
     If any EC2 instance is found without monitoring enabled, the custom rule's Lambda function will mark it as non-compliant.
 *****
+
+![image](aws_config.png)
 ## AWS Config vs CloudTrail
 ### AWS Config Tracks:
 ```
