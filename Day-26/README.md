@@ -168,5 +168,61 @@ Traffic is automatically stopped to unhealthy servers.
 | Use Case | Web Apps | High Performance Apps | Security Appliances |
 
 **Load Balancer sits between users and servers, distributes traffic, performs health checks, and ensures high availability of applications.**
+****
 
+## step‑by‑step flow of what happens after a user’s request passes through an AWS load balancer until it reaches the server
+
+### 🧭 1. User Request (Layer 7 – Application)
+- A customer opens a website (e.g., https://flipkart.com).
+- The browser sends an HTTP/HTTPS request to the domain.
+- DNS resolves the domain to the public IP of the load balancer.
+
+### 🌐 2. Load Balancer Stage
+
+Application Load Balancer (ALB – Layer 7)
+- The ALB receives the request and inspects the HTTP headers, URL path, and host name.
+- It decides which target group (microservice or container) should handle the request.
+
+### Example:
+- /products → Product service target group
+- /checkout → Payment service target group
+- ALB may terminate SSL (decrypt HTTPS) and forward plain HTTP to backend servers.
+
+Network Load Balancer (NLB – Layer 4)
+- If the traffic is TCP/UDP, NLB routes it based on IP address and port.
+- It doesn’t look at the content — just forwards packets to the right backend.
+- Ideal for low‑latency, high‑throughput systems like payment gateways or IoT.
+
+### 🚦 3. Routing Inside AWS (Layer 3 – Network)
+
+- The load balancer forwards traffic to the private IP of EC2 instances or containers.
+- AWS VPC routing tables decide which subnet and instance receive the packets.
+- Security groups and network ACLs check permissions (allow/deny rules).
+
+
+### 🔗 4. Data Link Layer (Layer 2)
+
+- The packets move between network interfaces using MAC addresses.
+- AWS handles this virtually inside the VPC — it’s invisible to you but ensures correct delivery between ENIs (Elastic Network Interfaces).
+
+### ⚙️ 5. Physical Layer (Layer 1)
+
+- The data is transmitted as electrical or optical signals through AWS’s physical infrastructure — cables, switches, routers.
+
+### 🖥️ 6. Server Processing
+
+- The EC2 instance or container receives the request.
+- The web server (e.g., Nginx, Apache, Node.js) processes it.
+- The application logic runs, possibly querying a database (RDS, DynamoDB) or cache (Redis, ElastiCache).
+- The server sends a response back up the stack — through the same layers in reverse.
+
+🔁 7. Response Path
+
+- The response travels from the server → load balancer → internet → user’s browser.
+- Each layer reverses its role:
+- Physical → Data Link → Network → Transport → Application.
+- The browser renders the page for the user.
+
+****
+![image](osi_model.png)
 
