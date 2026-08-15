@@ -1,4 +1,4 @@
-# 🚀 Day 13 – CI/CD Pipeline with Jenkins and Argo CD
+# CI/CD Pipeline with Jenkins and Argo CD
 
 ## 🎯 Goal
 Understand how **Continuous Integration (CI)** and **Continuous Delivery (CD)** work together using **Jenkins + Argo CD** on AWS and Kubernetes.
