@@ -242,6 +242,105 @@ AWS security principles are best practices used to protect AWS resources, applic
 | Network Security | Control network access |
 
 **Remember:** AWS security is about controlling access, protecting data, securing networks, monitoring activities and continuously checking configurations.
+*****
+
+## AWS Well-Architected Framework
+
+The **AWS Well-Architected Framework** provides best practices to design and operate secure, reliable, efficient and cost-effective cloud applications.
+
+It consists of **6 Pillars**:
+
+### 1. Operational Excellence
+- Focuses on monitoring, automation and continuous improvement.
+- **Example:** Use CloudWatch alarms to monitor EC2 CPU utilization.
+
+### 2. Security
+- Protects AWS resources, applications and data.
+- Follow least privilege access, MFA and encryption.
+- **Example:** Use IAM roles to provide EC2 access to S3.
+
+### 3. Reliability
+- Ensures applications remain available and recover from failures.
+- Use Multi-AZ, backups and Auto Scaling.
+- **Example:** Deploy an application across two Availability Zones.
+
+### 4. Performance Efficiency
+- Focuses on improving application performance and resource utilization.
+- Choose suitable instance types and use caching.
+- **Example:** Use CloudFront to deliver content with lower latency.
+
+### 5. Cost Optimization
+- Focuses on reducing unnecessary AWS expenses.
+- Right-size resources and remove unused services.
+- **Example:** Stop unused development EC2 instances.
+
+### 6. Sustainability
+- Focuses on reducing resource waste and environmental impact.
+- Use resources efficiently and scale based on demand.
+- **Example:** Use Auto Scaling to reduce unused computing capacity.
+
+### Quick Revision
+
+| Pillar | Main Focus | Example |
+|---|---|---|
+| Operational Excellence | Monitoring and automation | CloudWatch |
+| Security | Protect resources and data | IAM, KMS |
+| Reliability | Availability and recovery | Multi-AZ |
+| Performance Efficiency | Application performance | CloudFront |
+| Cost Optimization | Reduce expenses | Cost Explorer |
+| Sustainability | Reduce resource waste | Auto Scaling |
+
+**Remember:** These six pillars help us build secure, reliable, high-performing and cost-effective AWS applications.
+****
+
+## AWS Well-Architected Framework – E-commerce Application Example
+
+Suppose we deploy an E-commerce application on AWS where users can log in, view products and place orders.
+
+### 1. Operational Excellence
+- Monitor application and server performance.
+- Automate application deployments.
+- Configure alerts for failures.
+- **Example:** Use CloudWatch to alert when EC2 CPU utilization exceeds 80%.
+
+### 2. Security
+- Control access using IAM roles.
+- Restrict network access using Security Groups.
+- Enable MFA.
+- Encrypt application and database data.
+- **Example:** Allow only application servers to connect to the RDS database.
+
+### 3. Reliability
+- Deploy EC2 instances across multiple Availability Zones.
+- Use Load Balancer to distribute traffic.
+- Configure Auto Scaling.
+- Enable RDS Multi-AZ and backups.
+- **Example:** If one EC2 instance fails, traffic is routed to another healthy instance.
+
+### 4. Performance Efficiency
+- Improve application response time.
+- Use caching for frequently accessed data.
+- Choose suitable EC2 instance types.
+- Use content delivery networks.
+- **Example:** Use CloudFront to deliver product images faster.
+
+### 5. Cost Optimization
+- Remove unused AWS resources.
+- Choose the right EC2 instance size.
+- Stop unused development servers.
+- Monitor AWS spending.
+- **Example:** Reduce EC2 instances during low application traffic using Auto Scaling.
+
+### 6. Sustainability
+- Avoid unnecessary resource usage.
+- Scale infrastructure based on demand.
+- Remove unused resources.
+- Use storage efficiently.
+- **Example:** Auto Scaling reduces the number of EC2 instances when application traffic is low.
+***********
+
+
+
 
 
 
