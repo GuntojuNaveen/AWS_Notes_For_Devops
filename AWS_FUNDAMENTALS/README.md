@@ -338,6 +338,51 @@ Suppose we deploy an E-commerce application on AWS where users can log in, view 
 - Use storage efficiently.
 - **Example:** Auto Scaling reduces the number of EC2 instances when application traffic is low.
 ***********
+# AWS Pricing Basics
+
+## 1. AWS Pricing Model
+- **Pay-as-you-go:** Pay only for resources you use.
+- **Save when you commit:** Get discounts for long-term commitments.
+- **Pay less when you use more:** Volume-based discounts.
+
+## 2. Pricing of AWS Services
+
+| Service | Pricing Based On |
+|---|---|
+| EC2 | Instance running time |
+| S3 | Storage used (GB/month) |
+| EBS | Storage provisioned |
+| RDS | Instance running time + storage |
+| Lambda | Requests + execution duration |
+| Data Transfer | Data transferred (GB) |
+
+## 3. AWS Purchasing Options
+- **On-Demand:** Pay for usage, no long-term commitment.
+- **Reserved Instances:** Commit for 1 or 3 years.
+- **Savings Plans:** Commit to a consistent hourly spend for 1 or 3 years.
+- **Spot Instances:** Use spare AWS capacity at lower prices; can be interrupted.
+- **Dedicated Hosts:** Dedicated physical server for your use.
+
+## 4. AWS Cost Management Tools
+
+| Tool | Purpose |
+|---|---|
+| Pricing Calculator | Estimate AWS costs |
+| Cost Explorer | Analyze AWS spending |
+| AWS Budgets | Set budgets and cost alerts |
+| Cost and Usage Report | Detailed billing information |
+| Trusted Advisor | Cost optimization recommendations |
+
+## 5. How to Reduce AWS Costs
+- Stop unused EC2 instances.
+- Choose the right EC2 instance size (Right-sizing).
+- Delete unused EBS volumes and snapshots.
+- Use S3 Lifecycle policies.
+- Use Savings Plans for predictable workloads.
+- Monitor expenses using Cost Explorer and AWS Budgets.
+
+**Remember:** AWS Pricing = Pay for usage + Choose the right pricing option + Monitor costs + Optimize resources.
+*****
 
 
 
