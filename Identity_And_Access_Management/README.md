@@ -49,21 +49,23 @@ All three users get EC2 permissions.
 - Written in JSON format.
 - Can be attached to IAM users, groups and roles.
 - Define which AWS resources can be accessed.
-
-                    AWS IAM POLICIES
-                           |
-             +-------------+-----------------------+
-             |                                     |
-       Identity-Based                        Resource-Based
-          Policies                             Policies
-             |                                    |
-      Attached to IAM                       Attached to AWS
-      identities                               resources
-             |                                    |
-       +----------+------------+                Example:
-       |          |            |              S3 Bucket Policy
-      AWS       Customer     Inline
-      Managed   Managed
+  
+  ```
+                                                     AWS IAM
+                                                        |
+                             +-----------------------------------------------------+
+                             |                                                      |
+                       IAM Identities                                          IAM Policies
+                             |                                                      |
+                       +--------+-----------+                               +-------+----------------------+
+                       |        |           |                               |                              |
+                     User     Group        Role                       Identity-Based Policies     Resource-Based Policies            
+                                            |                               |
+                                     +------+-------+                       +----------------------------+
+                                     |              |                       |           |                |
+                                Trust Policy  Permissions Policy         AWS Managed  Customer Managed  Inline
+                                                                
+  ```
 
 **Example:** Allow a user to start EC2 instances.
 
@@ -137,6 +139,14 @@ IAM policies are written in JSON format.
 ### Condition
 - Adds conditions to allow or deny access.
 - Example: Allow access only from a specific IP address.
+
+### Important Difference
+
+| Identity-Based Policy | Resource-Based Policy |
+|---|---|
+| No `Principal` element | Contains `Principal` element |
+| Attached to IAM identity | Attached to AWS resource |
+| Defines what identity can do | Defines who can access the resource |
 
 ## 9. Principle of Least Privilege
 - Give users and services only the minimum permissions required.
