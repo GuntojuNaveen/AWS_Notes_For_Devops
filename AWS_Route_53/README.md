@@ -59,6 +59,28 @@ It helps connect domain names (like `example.com`) to AWS resources (like EC2, S
 - Supports smart routing (simple, weighted, latency, failover, geo).  
 - Adds health checks for reliability.
 
+### Public Hosted Zone	
+- Used for internet-facing domains	
+- Accessible from anywhere on internet	
+- Example: mybank.com	
+- Registered in public DNS
+
+### Private Hosted Zone
+- Used only inside VPC
+- Accessible only from associated VPCs
+- Example: db.internal.local
+- Visible only through Route 53 Resolver
+
+```
+Simple      → One server
+Weighted    → Percentage
+Latency     → Fastest region
+Failover    → Backup server
+Geolocation → Country based
+Geoproximity→ Distance based
+Multi-value → Multiple healthy IPs
+```
+
 ## 📊 Route 53 Architecture
 
 ![Aws-zero-to-hero-notes](../images/Copilot_20260610_222445.png)
