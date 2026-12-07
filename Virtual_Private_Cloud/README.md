@@ -20,11 +20,12 @@ By default, when you create an AWS account, AWS will create a default VPC for yo
 
 The following features help you configure a VPC to provide the connectivity that your applications need:
 
-## Virtual private clouds (VPC)
+## 1. Virtual private clouds (VPC)
 
     A VPC is a logically isolated virtual network dedicated to your AWS account, the purpose of vpc is to Provide secure, customizable networking for AWS resources like EC2, RDS, and Load Balancers
- ****   
-## Subnets
+ ****
+ 
+## 2. Subnets
 
     1. A subnet is a smaller section inside a VPC.
     2. It divides the VPC’s IP range into smaller parts.
@@ -34,7 +35,7 @@ The following features help you configure a VPC to provide the connectivity that
     4. Public subnet → for resources that need internet access.
     5. Private subnet → for resources that stay internal only.
 ****
-## IP addressing
+## 3. IP addressing
 
     1. IP addressing means assigning numbers to devices/resources so they can communicate.
     2. In AWS VPC, you define an IP range (CIDR block) when creating the VPC.
@@ -44,7 +45,7 @@ The following features help you configure a VPC to provide the connectivity that
 4. AWS supports both IPv4 and IPv6.
 5. You can also use Elastic IPs for public access (fixed IPs that don’t change).
 ****
-## Network Access Control List (NACL)
+## 4. Network Access Control List (NACL)
 
     A Network ACL is a stateless firewall that protects an entire subnet.
 ### Characteristics
@@ -53,7 +54,7 @@ The following features help you configure a VPC to provide the connectivity that
 - Supports Allow and Deny rules
 - Inbound and outbound traffic must both be allowed
  ****   
-## Security Group
+## 5. Security Group
     A Security Group is a stateful firewall attached to AWS resources such as EC2 instances, ALBs, RDS databases, and Lambda ENIs.
 #### Characteristics
 - Stateful firewall
@@ -62,7 +63,7 @@ The following features help you configure a VPC to provide the connectivity that
 - Return traffic automatically allowed
 ****
 
-## Routing
+## 6. Routing
 
     1. Routing decides where traffic goes inside the VPC.
     2. Managed using Route Tables.
@@ -75,14 +76,14 @@ The following features help you configure a VPC to provide the connectivity that
     7. Peering connections / Transit Gateway (for connecting other VPCs or networks)
 ****
 
-## Gateways 
+## 7. Gateways 
 
     1. Internet Gateway (IGW): Connects your VPC to the internet.
     2. NAT Gateway: Lets private subnets go out to the internet securely.
     3. VPN Gateway: Connects your AWS VPC to your on‑premises network using a secure tunnel.
 ****
 
-## VPC Endpoints
+## 8. VPC Endpoints
 
     VPC Endpoints provide private access to AWS services without using the Internet.
 Without Endpoint
@@ -110,13 +111,13 @@ S3
 - Lower NAT Gateway usage
 ****
 
-## Gateway Endpoint
+## 9. Gateway Endpoint
     Gateway Endpoints are supported only for:
     - Amazon S3
     - DynamoDB
 ****
 
-## Interface Endpoint
+## 10. Interface Endpoint
         Interface Endpoints use Elastic Network Interfaces (ENIs) with private IP addresses.
     Common Services
     - Secrets Manager
@@ -127,7 +128,7 @@ S3
     - API Gateway
 ****
 
-## VPC Peering connections
+## 11. VPC Peering connections
 
     VPC Peering creates a private connection between two VPCs.
 ### Example
@@ -145,13 +146,13 @@ VPC-B (172.16.0.0/16)
 - No Internet required
 ****  
 
-## Traffic Mirroring
+## 12. Traffic Mirroring
 
     1. Captures and copies network traffic from ENIs (Elastic Network Interfaces).
     2. Used for monitoring, troubleshooting, or security analysis.
 ****
 
-## Transit gateways
+## 13. Transit gateways
 
     Transit Gateway acts as a centralized router for many VPCs and hybrid connections.
 Without Transit Gateway
@@ -176,10 +177,10 @@ With Transit Gateway
 - Simplifies network architecture
 ****
 
-## AWS PrivateLink
+## 14. AWS PrivateLink
     Used when one AWS application/service needs to expose a service privately to another AWS account or VPC.
 ****
-## VPN (Virtual Private Network)
+## 15. VPN (Virtual Private Network)
     VPN creates an encrypted tunnel between an on-premises network and AWS using the Internet.
     On-Prem Data Center
          |
@@ -194,7 +195,7 @@ With Transit Gateway
 - Variable latency
 ****
 
-## AWS Direct Connect
+## 16. AWS Direct Connect
     Direct Connect provides a dedicated private physical connection between your data center and AWS.
 ```
 Data Center
@@ -210,7 +211,7 @@ AWS
 - Bypasses public Internet
 ****
 
-## VPC Flow Logs
+## 17. VPC Flow Logs
 
     VPC Flow Logs record metadata about network traffic entering and leaving AWS resources.
 #### Captured Information
@@ -222,7 +223,7 @@ AWS
 - ACCEPT/REJECT status
 ****
 
-## NAT Gateway
+## 18. NAT Gateway
     
     A NAT Gateway (Network Address Translation Gateway) is a managed AWS service that lets resources in a private subnet connect to the internet or other AWS services, while keeping them hidden from incoming internet traffic.
     How It Works
