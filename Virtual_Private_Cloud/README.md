@@ -15,7 +15,7 @@ With a VPC, you have control over your network environment. You can define acces
 ![image](https://github.com/iam-veeramalla/aws-devops-zero-to-hero/assets/43399466/12cc10b6-724c-42c9-b07b-d8a7ce124e24)
 
 By default, when you create an AWS account, AWS will create a default VPC for you but this default VPC is just to get started with AWS. You should create VPCs for applications or projects. 
-
+****
 ## VPC components 
 
 The following features help you configure a VPC to provide the connectivity that your applications need:
@@ -23,7 +23,7 @@ The following features help you configure a VPC to provide the connectivity that
 Virtual private clouds (VPC)
 
     A VPC is a logically isolated virtual network dedicated to your AWS account, the purpose of vpc is to Provide secure, customizable networking for AWS resources like EC2, RDS, and Load Balancers
-    
+ ****   
 Subnets
 
     1. A subnet is a smaller section inside a VPC.
@@ -33,7 +33,7 @@ Subnets
     You usually create:
     4. Public subnet → for resources that need internet access.
     5. Private subnet → for resources that stay internal only.
-
+****
 IP addressing
 
     1. IP addressing means assigning numbers to devices/resources so they can communicate.
@@ -43,22 +43,26 @@ IP addressing
     3. Each subnet gets a portion of that range.
     4. AWS supports both IPv4 and IPv6.
     5. You can also use Elastic IPs for public access (fixed IPs that don’t change).
+****
+## Network Access Control List (NACL)
 
-Network Access Control List (NACL)
+    A Network ACL is a stateless firewall that protects an entire subnet.
+### Characteristics
+- Stateless
+- Subnet-level protection
+- Supports Allow and Deny rules
+- Inbound and outbound traffic must both be allowed
+ ****   
+## Security Group
 
-    1. Works at the subnet level.
-    2. Controls traffic entering and leaving the subnet.
-    3. Rules are stateless → you must explicitly allow both inbound and outbound traffic.
-    4. Useful for an extra layer of security beyond security groups.
-    
-Security Group
-
-    1. Works at the instance level (attached to EC2, RDS, etc.).
-    2. Acts like a firewall for each resource.
-    3. Controls inbound and outbound traffic.
-    4. Rules are stateful → if you allow inbound traffic, the response is automatically allowed outbound.
-
-Routing
+    A Security Group is a stateful firewall attached to AWS resources such as EC2 instances, ALBs, RDS databases, and Lambda ENIs.
+#### Characteristics
+- Stateful firewall
+- Attached at instance/ENI level
+- Supports only Allow rules
+- Return traffic automatically allowed
+****
+## Routing
 
     1. Routing decides where traffic goes inside the VPC.
     2. Managed using Route Tables.
@@ -69,37 +73,86 @@ Routing
     5. Internet Gateway (for public access)
     6. NAT Gateway (for private subnet outbound access)
     7. Peering connections / Transit Gateway (for connecting other VPCs or networks)
-
-Gateways 
+****
+## Gateways 
 
     1. Internet Gateway (IGW): Connects your VPC to the internet.
     2. NAT Gateway: Lets private subnets go out to the internet securely.
     3. VPN Gateway: Connects your AWS VPC to your on‑premises network using a secure tunnel.
 
-Endpoints
+## VPC Endpoints
 
-    Allow your VPC to connect privately to AWS services (like S3, DynamoDB) without using the internet.
-    Two types:
-    1. Interface Endpoints (via ENI).
-    2. Gateway Endpoints (for S3/DynamoDB).
+    VPC Endpoints provide private access to AWS services without using the Internet.
+Without Endpoint
+```
+EC2
+ |
+NAT Gateway
+ |
+Internet
+ |
+S3
+```
+With Endpoint
+```
+EC2
+ |
+VPC Endpoint
+ |
+S3
+```
+### Benefits
+- More secure
+- Reduced latency
+- No Internet exposure
+- Lower NAT Gateway usage
+****
+## VPC Peering connections
 
-Peering connections
-
-    1. Connect two VPCs directly so they can talk to each other using private IPs.
-    2. Useful when you want resources in different VPCs to communicate.
-    3. No transitive routing (only between the two VPCs).
-    
+    VPC Peering creates a private connection between two VPCs.
+### Example
+```
+VPC-A (10.0.0.0/16)
+        |
+     Peering
+        |
+VPC-B (172.16.0.0/16)
+```
+### Characteristics
+- Private communication
+- Uses AWS backbone network
+- Low latency
+- No Internet required
+****  
 Traffic Mirroring
 
     1. Captures and copies network traffic from ENIs (Elastic Network Interfaces).
     2. Used for monitoring, troubleshooting, or security analysis.
+****
+## Transit gateways
 
-Transit gateways
-
-    1. A central hub to connect multiple VPCs and on‑premises networks.
-    2. Simplifies complex networking compared to multiple peering connections.
-    3. Supports transitive routing (VPC A → TGW → VPC B).
-
+    Transit Gateway acts as a centralized router for many VPCs and hybrid connections.
+Without Transit Gateway
+```
+VPC1 <-> VPC2
+VPC1 <-> VPC3
+VPC2 <-> VPC3
+...
+```
+Lots of peering connections become difficult to manage.
+With Transit Gateway
+```
+          Transit Gateway
+            /    |    \
+           /     |     \
+        VPC1   VPC2   VPC3
+```
+### Benefits
+- Centralized routing
+- Supports transitive routing
+- Connects VPCs, VPNs, and Direct Connect
+- Simplifies network architecture
+****
 VPC Flow Logs
 
     1. Records information about IP traffic going in and out of your VPC, subnets, or ENIs.
