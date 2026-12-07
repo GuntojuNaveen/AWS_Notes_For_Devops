@@ -61,6 +61,7 @@ The following features help you configure a VPC to provide the connectivity that
 - Supports only Allow rules
 - Return traffic automatically allowed
 ****
+
 ## Routing
 
     1. Routing decides where traffic goes inside the VPC.
@@ -73,11 +74,13 @@ The following features help you configure a VPC to provide the connectivity that
     6. NAT Gateway (for private subnet outbound access)
     7. Peering connections / Transit Gateway (for connecting other VPCs or networks)
 ****
+
 ## Gateways 
 
     1. Internet Gateway (IGW): Connects your VPC to the internet.
     2. NAT Gateway: Lets private subnets go out to the internet securely.
     3. VPN Gateway: Connects your AWS VPC to your on‑premises network using a secure tunnel.
+****
 
 ## VPC Endpoints
 
@@ -106,11 +109,13 @@ S3
 - No Internet exposure
 - Lower NAT Gateway usage
 ****
+
 ## Gateway Endpoint
     Gateway Endpoints are supported only for:
     - Amazon S3
     - DynamoDB
 ****
+
 ## Interface Endpoint
         Interface Endpoints use Elastic Network Interfaces (ENIs) with private IP addresses.
     Common Services
@@ -121,6 +126,7 @@ S3
     - CloudWatch
     - API Gateway
 ****
+
 ## VPC Peering connections
 
     VPC Peering creates a private connection between two VPCs.
@@ -138,11 +144,13 @@ VPC-B (172.16.0.0/16)
 - Low latency
 - No Internet required
 ****  
-Traffic Mirroring
+
+## Traffic Mirroring
 
     1. Captures and copies network traffic from ENIs (Elastic Network Interfaces).
     2. Used for monitoring, troubleshooting, or security analysis.
 ****
+
 ## Transit gateways
 
     Transit Gateway acts as a centralized router for many VPCs and hybrid connections.
@@ -167,8 +175,9 @@ With Transit Gateway
 - Connects VPCs, VPNs, and Direct Connect
 - Simplifies network architecture
 ****
+
 ## AWS PrivateLink
-    PrivateLink enables secure access to applications or services running in another VPC or AWS account.
+    Used when one AWS application/service needs to expose a service privately to another AWS account or VPC.
 ****
 ## VPN (Virtual Private Network)
     VPN creates an encrypted tunnel between an on-premises network and AWS using the Internet.
@@ -184,6 +193,7 @@ With Transit Gateway
 - Internet dependent
 - Variable latency
 ****
+
 ## AWS Direct Connect
     Direct Connect provides a dedicated private physical connection between your data center and AWS.
 ```
@@ -199,6 +209,7 @@ AWS
 - High bandwidth
 - Bypasses public Internet
 ****
+
 ## VPC Flow Logs
 
     VPC Flow Logs record metadata about network traffic entering and leaving AWS resources.
@@ -210,6 +221,7 @@ AWS
 - Protocol
 - ACCEPT/REJECT status
 ****
+
 ## NAT Gateway
     
     A NAT Gateway (Network Address Translation Gateway) is a managed AWS service that lets resources in a private subnet connect to the internet or other AWS services, while keeping them hidden from incoming internet traffic.
