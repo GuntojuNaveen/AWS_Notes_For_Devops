@@ -20,11 +20,11 @@ By default, when you create an AWS account, AWS will create a default VPC for yo
 
 The following features help you configure a VPC to provide the connectivity that your applications need:
 
-Virtual private clouds (VPC)
+## Virtual private clouds (VPC)
 
     A VPC is a logically isolated virtual network dedicated to your AWS account, the purpose of vpc is to Provide secure, customizable networking for AWS resources like EC2, RDS, and Load Balancers
  ****   
-Subnets
+## Subnets
 
     1. A subnet is a smaller section inside a VPC.
     2. It divides the VPC’s IP range into smaller parts.
@@ -34,15 +34,15 @@ Subnets
     4. Public subnet → for resources that need internet access.
     5. Private subnet → for resources that stay internal only.
 ****
-IP addressing
+## IP addressing
 
     1. IP addressing means assigning numbers to devices/resources so they can communicate.
     2. In AWS VPC, you define an IP range (CIDR block) when creating the VPC.
     
-    Example: 10.0.0.0/16 → gives you many IPs to use inside the VPC.
-    3. Each subnet gets a portion of that range.
-    4. AWS supports both IPv4 and IPv6.
-    5. You can also use Elastic IPs for public access (fixed IPs that don’t change).
+### Example: 10.0.0.0/16 → gives you many IPs to use inside the VPC.
+3. Each subnet gets a portion of that range.
+4. AWS supports both IPv4 and IPv6.
+5. You can also use Elastic IPs for public access (fixed IPs that don’t change).
 ****
 ## Network Access Control List (NACL)
 
@@ -54,7 +54,6 @@ IP addressing
 - Inbound and outbound traffic must both be allowed
  ****   
 ## Security Group
-
     A Security Group is a stateful firewall attached to AWS resources such as EC2 instances, ALBs, RDS databases, and Lambda ENIs.
 #### Characteristics
 - Stateful firewall
@@ -107,6 +106,21 @@ S3
 - No Internet exposure
 - Lower NAT Gateway usage
 ****
+## Gateway Endpoint
+    Gateway Endpoints are supported only for:
+    - Amazon S3
+    - DynamoDB
+****
+## Interface Endpoint
+        Interface Endpoints use Elastic Network Interfaces (ENIs) with private IP addresses.
+    Common Services
+    - Secrets Manager
+    - SNS
+    - SQS
+    - KMS
+    - CloudWatch
+    - API Gateway
+****
 ## VPC Peering connections
 
     VPC Peering creates a private connection between two VPCs.
@@ -153,29 +167,55 @@ With Transit Gateway
 - Connects VPCs, VPNs, and Direct Connect
 - Simplifies network architecture
 ****
-VPC Flow Logs
+## AWS PrivateLink
+    PrivateLink enables secure access to applications or services running in another VPC or AWS account.
+****
+## VPN (Virtual Private Network)
+    VPN creates an encrypted tunnel between an on-premises network and AWS using the Internet.
+    On-Prem Data Center
+         |
+       VPN
+         |
+      AWS VPC
+### Characteristics
+- Encrypted
+- Quick setup
+- Low cost
+- Internet dependent
+- Variable latency
+****
+## AWS Direct Connect
+    Direct Connect provides a dedicated private physical connection between your data center and AWS.
+```
+Data Center
+     |
+Direct Connect
+     |
+AWS
+```
+### Characteristics
+- Dedicated private network
+- Predictable latency
+- High bandwidth
+- Bypasses public Internet
+****
+## VPC Flow Logs
 
-    1. Records information about IP traffic going in and out of your VPC, subnets, or ENIs.
-    2. Useful for monitoring, troubleshooting, and security audits.
-
-VPN connections
-
-    1. Secure tunnels between your AWS VPC and your on‑premises network.
-    2. Uses IPSec encryption.
-    3. Enables hybrid cloud setups.
-
-NAT Gateway
+    VPC Flow Logs record metadata about network traffic entering and leaving AWS resources.
+#### Captured Information
+- Source IP
+- Destination IP
+- Source Port
+- Destination Port
+- Protocol
+- ACCEPT/REJECT status
+****
+## NAT Gateway
     
     A NAT Gateway (Network Address Translation Gateway) is a managed AWS service that lets resources in a private subnet connect to the internet or other AWS services, while keeping them hidden from incoming internet traffic.
     How It Works
     1. Private subnet resources send traffic to the NAT Gateway.
     2. NAT Gateway translates their private IPs into its own public IP.
     3. Traffic goes out to the internet.
-
-## Resources 
-
-VPC with servers in private subnets and NAT
-
-https://docs.aws.amazon.com/vpc/latest/userguide/vpc-example-private-subnets-nat.html
-
+****
 ![image](https://github.com/iam-veeramalla/aws-devops-zero-to-hero/assets/43399466/89d8316e-7b70-4821-a6bf-67d1dcc4d2fb)
