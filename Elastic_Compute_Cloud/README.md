@@ -171,6 +171,7 @@ Reboot              -> Restart operating system
 Terminate           -> Delete instance permanently
 Status Checks       -> AWS health and OS health checks
 ```
+****
 
 
 
