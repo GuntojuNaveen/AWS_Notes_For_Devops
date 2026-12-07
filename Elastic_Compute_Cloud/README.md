@@ -29,17 +29,14 @@ Different instance families are designed for different needs:
 - **Storage Optimized** → Fast read/write (data warehouses, logs).
 - **Accelerated Computing** → Special hardware like GPUs/FPGAs (ML, graphics, HPC).
 
-👉 For full details, check [AWS EC2 Instance Types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html).
 
 **Instance family codes (shortcuts):**
-- `C` = Compute  
-- `M` = General purpose  
-- `R` = Memory  
-- `G/P` = GPU  
-- `T` = Low‑cost burstable  
-- `X/U` = Extra/Ultra memory  
-- Plus suffixes like `a` (AMD), `g` (Graviton), `i` (Intel), `d` (local storage), `n` (network optimized).
-
+```
+T = Cheap
+M = Balanced
+C = CPU Heavy
+R = RAM Heavy
+```
 ---
 
 ## ⚙️ EC2 Basics
