@@ -230,4 +230,14 @@ AWS
     2. NAT Gateway translates their private IPs into its own public IP.
     3. Traffic goes out to the internet.
 ****
+    Stateful      = Remembers connection (Security Group)
+    Stateless     = Doesn't remember connection (NACL)
+    Ingress       = Incoming traffic
+    Egress        = Outgoing traffic
+    Ephemeral Port = Temporary client port (e.g. 55000)
+    Overlapping CIDR = Two networks using same IP range
+    Routing Precedence = Most specific route wins
+    DNS Support   = Converts hostname to IP
+    DNS Hostnames = AWS assigns DNS names to instances
+****
 ![image](https://github.com/iam-veeramalla/aws-devops-zero-to-hero/assets/43399466/89d8316e-7b70-4821-a6bf-67d1dcc4d2fb)
