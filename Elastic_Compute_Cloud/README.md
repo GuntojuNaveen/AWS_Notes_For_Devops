@@ -90,5 +90,89 @@ sudo apt install jenkins -y
 sudo systemctl start jenkins
 sudo systemctl enable jenkins
 sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+```
+****
+## EC2 components
+### 1. Tenancy
+Defines whether EC2 shares hardware with others.
+```
+Physical Server
+ ├── Your EC2
+ ├── Company A EC2
+ └── Company B EC2
+```
+### 2. Dedicated Instance
+AWS ensures your instance runs on hardware dedicated to your account.
+```
+Physical Server
+ ├── Your EC2
+ ├── Your EC2
+ └── Your EC2
+```
+### 3. Placement Groups
+Control where EC2 instances are placed physically.
+```
+Cluster = Close Together
+Spread = Separate Hardware
+Partition = Multiple Groups
+```
+### 4. Keypairs
+these are used for SSH login.
+### 5. User Data
+A script executed automatically during EC2 startup.
+```
+#!/bin/bash
+yum update -y
+yum install httpd -y
+systemctl start httpd
+```
+```
+User Data = Startup script.
+```
+### 5. Instance Metadata
+now we have IMDSv1 and IMDSv2 to get the instance metadata in v2 we need to use token to get the metadata.
+
+### 6. Launch Templates
+Reusable EC2 configuration template.
+```
+Launch Template = Reusable EC2 blueprint.
+```
+### 7. Status Checks
+AWS continuously checks EC2 health.
+Two major checks:
+#### 1. System Status Check
+Checks AWS infrastructure. this is AWS side problem.
+```
+Hardware failure
+Power issue
+Network issue
+Host problem
+```
+#### 2. Instance Status Check
+Checks operating system. this is Your instance problem.
+```
+Kernel panic
+Memory issue
+File system corruption
+```
+### Quick Revision Notes
+```
+Instance Family     -> Type of EC2 (T, M, C, R)
+Tenancy             -> Shared or dedicated hardware
+Placement Group     -> Controls EC2 physical placement
+Key Pair            -> SSH authentication keys
+User Data           -> Startup script executed on boot
+Metadata            -> Information about current EC2
+IMDSv2              -> Secure metadata service using token
+Launch Template     -> Reusable EC2 configuration
+Stop                -> Power off instance
+Start               -> Power on instance
+Reboot              -> Restart operating system
+Terminate           -> Delete instance permanently
+Status Checks       -> AWS health and OS health checks
+```
+
+
+
 
 
