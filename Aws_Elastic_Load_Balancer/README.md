@@ -223,6 +223,49 @@ Network Load Balancer (NLB – Layer 4)
 - Physical → Data Link → Network → Transport → Application.
 - The browser renders the page for the user.
 
+### Cross-Zone Load Balancing
+suppose
+```
+AZ-A
+  EC2-1
+  EC2-2
+
+AZ-B
+  EC2-3
+```
+Traffic
+```
+100 users
+```
+
+Without Cross-Zone
+```
+AZ-A gets 50
+AZ-B gets 50
+EC2-3 overloaded
+```
+With Cross-Zone Enabled
+Traffic distributed evenly across targets.
+```
+33 Requests -> EC2-1
+33 Requests -> EC2-2
+34 Requests -> EC2-3
+```
+## Quick Revision Notes
+```
+ELB              -> Distributes traffic across servers
+ALB              -> Layer 7, HTTP/HTTPS routing
+NLB              -> Layer 4, TCP/UDP high performance
+GWLB             -> Load balancer for firewalls
+Listener         -> Port/protocol receiving traffic
+Listener Rule    -> Determines routing destination
+Target Group     -> Collection of backend servers
+Health Check     -> Verifies server availability
+Stickiness       -> Same user stays on same server
+TLS Termination  -> ALB handles HTTPS encryption
+Certificate      -> SSL/TLS identity for domain
+Cross-Zone LB    -> Equal distribution across all AZs
+```
 ****
 ![image](osi_model.png)
 
