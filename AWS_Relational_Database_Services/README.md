@@ -549,7 +549,8 @@ Amazon RDS MySQL
 - RDS stores relational data.
 
 ---
-![alt](./RDS_image.png)
+![img](/RDS_image.png)
+
 # Important Things to Remember
 
 1. Multi-AZ is mainly for High Availability.
