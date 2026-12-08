@@ -1,6 +1,6 @@
 # aws-devops-zero-to-hero
 
-## Day 1: Introduction to AWS
+## Day 1: [Introduction to AWS](./AWS_FUNDAMENTALS)
 
 You will learn what is private and public cloud. Why companies are moving to public cloud, what are the advantages of moving to cloud.
 
