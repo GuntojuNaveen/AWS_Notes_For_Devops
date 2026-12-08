@@ -24,11 +24,11 @@ You'll explore AWS networking concepts, with a specific focus on VPC (Virtual Pr
 
 This day emphasizes security best practices in AWS. You'll learn how to implement security measures such as security groups, network ACLs (Access Control Lists), and IAM policies to ensure the confidentiality, integrity, and availability of your AWS resources.
 
-## Day 6: AWS Route 53
+## Day 6: [AWS Route 53](./AWS_Route_53)
 
 **Project:** Configure and manage a domain name using Route 53. You'll register a domain, set up DNS records, and explore advanced features such as health checks, routing policies, and DNS-based failover.
 
-## Day 7: Secure VPC Setup with EC2 Instances
+## Day 7: [Secure VPC Setup with EC2 Instances](./VPC_Architecture_Handson)
 
 **Project:**
 
@@ -63,21 +63,21 @@ This day emphasizes security best practices in AWS. You'll learn how to implemen
 
 By implementing this project, you'll gain hands-on experience in setting up a secure VPC with EC2 instances, implementing networking and routing, configuring security groups and IAM roles, and ensuring proper access control. This project will provide a practical understanding of how these AWS services work together to create a secure and scalable infrastructure for your applications.
 
-## Day 8: AWS Interview Questions on EC2, IAM and VPC
+## Day 8: [AWS Interview Questions on EC2, IAM and VPC](./Interview_Questions_on_EC2_IAM_VPC)
 
-## Day 9: Amazon S3
+## Day 9: [Amazon S3](./Aws_Simple_Storage_Service)
 
 This day focuses on Amazon S3, a scalable object storage service. You'll learn how to create S3 buckets, upload and download objects, and organize data using S3 features like versioning, lifecycle policies, and access control.
 
-## Day 10: AWS CLI
+## Day 10: [AWS CLI](./Aws_API_And_CLI)
 
-## Day 11: AWS CloudFormation
+## Day 11: [AWS CloudFormation](./AWS_CloudFormation_Template)
 
 This day introduces Infrastructure as Code (IaC) using AWS CloudFormation. You'll learn how to create CloudFormation templates to automate the provisioning of resources, manage stacks, and ensure consistent infrastructure across deployments.
 
 **Project:** You'll work on creating a CloudFormation template that provisions a fully configured application stack, including EC2 instances, networking components, and security groups.
 
-## Day 12: AWS CodeCommit
+## Day 12: [AWS CodeCommit](./Aws_CodeCommit)
 
 This day focuses on AWS CodeCommit, a managed source control service. You'll learn how to set up a Git repository in CodeCommit, collaborate with team members, and manage version control of your codebase.
 
@@ -101,13 +101,13 @@ You'll explore AWS CodeDeploy, a service for automating application deployments 
 
 **Project:** You'll implement a Blue/Green deployment strategy for a sample application using CodeDeploy, ensuring zero-downtime deployments and easy rollback options.
 
-## Day 16: AWS CloudWatch
+## Day 16: [AWS CloudWatch](./Cloudwatch)
 
 This day focuses on monitoring AWS resources using AWS CloudWatch. You'll learn how to create alarms, set up notifications, and collect metrics to gain insights into the health and performance of your applications and infrastructure.
 
 **Project:** You'll set up CloudWatch alarms for critical metrics of an application, define appropriate threshold conditions, and configure notification actions.
 
-## Day 17: AWS Lambda
+## Day 17: [AWS Lambda](./AWS_Lambda)
 
 This day introduces serverless computing with AWS Lambda. You'll learn how to create and deploy serverless functions, trigger them based on events, and leverage Lambda to build scalable and event-driven architectures.
 
@@ -117,59 +117,59 @@ This day focuses on AWS CloudWatch Events and EventBridge, services for event-dr
 
 **Project:** You'll build a serverless event-driven workflow using CloudWatch Events and EventBridge, demonstrating the integration and automation of different AWS services based on events.
 
-## Day 19: AWS CloudFront
+## Day 19: [AWS CloudFront](./CDN_and_Cloudfront)
 
  If you've never heard of CDN or CloudFront before, don't worry, we will start from scratch and gradually build up your understanding. By the end, you'll be well-versed in these technologies.
 
 **Project:** You'll configure a s3 bucket to host a static website and learn how to serve the requests to this website through CDN that is AWS Cloud Front.
 
-## Day 20: AWS ECR (Elastic Container Registry)
+## Day 20: [AWS ECR (Elastic Container Registry)](./Aws_ECR)
 
 You'll explore AWS ECR, a fully managed container registry for storing and managing container images. You'll learn how to push and pull Docker images to and from ECR, enabling seamless integration with ECS and other container services.
 
 **Project:** You'll build a CI/CD pipeline that automatically builds, pushes, and deploys Docker images to ECR, ensuring streamlined container image management.
 
-## Day 21: AWS ECS (Elastic Container Service)
+## Day 21: [AWS ECS (Elastic Container Service)](./AWS_ECS)
 
 This day focuses on AWS ECS, a fully managed container orchestration service. You'll learn how to run and manage containers using ECS, including creating task definitions, managing services, and scaling with auto-scaling capabilities.
 
 **Project:** You'll deploy a multi-container application using ECS, configure auto-scaling policies, and ensure high availability and efficient resource utilization.
 
-## Day 22: AWS EKS (Elastic Kubernetes Service)
+## Day 22: [AWS EKS (Elastic Kubernetes Service)](./AWS_EKS)
 
 This day introduces AWS EKS, a fully managed Kubernetes service. You'll learn how to deploy and manage Kubernetes clusters using EKS, including launching worker nodes, configuring networking, and deploying applications using Kubernetes manifests.
 
 **Project:** You'll deploy a sample application on EKS using Kubernetes manifests, demonstrating the capabilities of running containerized applications on a managed Kubernetes service.
 
-## Day 23: AWS Systems Manager
+## Day 23: [AWS Systems Manager](./Aws_Secret_Management)
 
 This day focuses on AWS Secrets Manager, a service for storing and managing secrets such as database credentials, API keys, and other sensitive information. You'll learn how to store, retrieve, and rotate secrets securely in your applications.
 
 **Project:** You'll configure Secrets Manager to store and manage secrets, integrate secret retrieval in an application, and implement secret rotation policies.
 
-## Day 24: Create Infrastructure using Terraform
+## Day 24: [Create Infrastructure using Terraform](./Aws_With_Terraform)
 
 This day focusses on creating infrastructure using Terraform with real time example.
 
 **Project:** You'll create a VPC and deploy 2 applications in different availability zones. We will also create a load balancer to balance the load between the instances automatically.
 
-## Day 25: AWS CloudTrail and Config
+## Day 25: [AWS CloudTrail and Config](./Aws_Config)
 
 You'll explore AWS CloudTrail and AWS Config, which provide auditing and compliance capabilities. You'll learn how to track API calls using CloudTrail and ensure compliance with AWS Config rules.
 
 **Project:** You'll configure CloudTrail to log API activities and set up AWS Config rules to enforce compliance policies for your AWS resources.
 
-## Day 26: AWS Elastic Load Balancer
+## Day 26: [AWS Elastic Load Balancer](./Aws_Elastic_Load_Balancer)
 
 You'll explore AWS Elastic Load Balancer, a service for distributing incoming application traffic across multiple targets. You'll learn how to configure and manage load balancers to ensure high availability, fault tolerance, and scalability.
 
 **Project:** You'll configure an Elastic Load Balancer for an application, define target groups, and observe the load balancing behavior across instances.
 
-## Day 27: 500 AWS interview questions and answers topic wise for interviews.
+## Day 27: [500 AWS interview questions and answers topic wise for interviews.](./Aws_Interview_Questions)
 
 This day focuses on learning how to migrate applications to AWS cloud. What are the most popular strategies and tools used to achieve the cloud migration.
 
-## Day 28: AWS Cloud Migration Strategies and Tools
+## Day 28: [AWS Cloud Migration Strategies and Tools](./Aws_Cloud_Migration)
 
 This day focuses on learning how to migrate applications to AWS cloud. What are the most popular strategies and tools used to achieve the cloud migration.
 
