@@ -6,17 +6,17 @@ You will learn what is private and public cloud. Why companies are moving to pub
 
 Also, you will be introduced to the basics of AWS, including the core services and their significance in DevOps practices. Finally learn how to set up an AWS account and navigate the AWS Management Console.
 
-## Day 2: IAM (Identity and Access Management)
+## Day 2: [IAM (Identity and Access Management)](./Identity_And_Access_Management)
 
 You will explore IAM, which is used for managing access to AWS resources. You'll learn how to create IAM users, groups, and roles, and how to apply permissions and security best practices to ensure proper access control.
 
-## Day 3: EC2 Instances
+## Day 3: [EC2 Instances](./Elastic_Compute_Cloud)
 
 You'll dive into EC2, which provides virtual servers in the cloud. You'll learn how to launch EC2 instances, connect to them using SSH, and understand key concepts such as instance types, security groups, and key pairs.
 
 **Your First AWS Project**: Deploy a simple web application(such as jenkins) on the ec2 instance and access the application from outside AWS.
 
-## Day 4: AWS Networking (VPC)
+## Day 4: [AWS Networking (VPC)](./Virtual_Private_Cloud)
 
 You'll explore AWS networking concepts, with a specific focus on VPC (Virtual Private Cloud). You'll learn how to create and configure VPCs, subnets, and route tables, enabling you to design and manage the network infrastructure for your applications.
 
