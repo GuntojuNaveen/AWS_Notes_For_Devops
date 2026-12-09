@@ -91,64 +91,6 @@
 
 **Use:** Discover and protect sensitive data stored in S3.
 
-# Security Best Practices
-
-## 7. Least Privilege Principle
-- Give users and applications only the permissions they need.
-- Avoid giving unnecessary administrator access.
-- Grant access to specific resources and actions.
-- Review and remove unused permissions regularly.
-
-**Example:**
-
-A developer needs to upload files to an S3 bucket.
-
-Instead of granting full S3 access, provide only:
-- `s3:PutObject`
-- Access to the required bucket.
-
-Do not grant unnecessary permissions such as:
-- `s3:DeleteBucket`
-- `s3:PutBucketPolicy`
-
-**Use:** Reduce security risks caused by excessive permissions.
-
-## 8. AWS Shared Responsibility Model
-- AWS and the customer share responsibility for security.
-- AWS is responsible for security OF the cloud.
-- Customers are responsible for security IN the cloud.
-
-### AWS Responsibility – Security OF the Cloud
-AWS manages:
-- Physical data centers.
-- Physical servers and hardware.
-- Networking infrastructure.
-- Physical security.
-- Underlying infrastructure of AWS services.
-
-### Customer Responsibility – Security IN the Cloud
-Customers manage:
-- IAM users, roles and permissions.
-- Data encryption and protection.
-- Network security configurations.
-- Operating system patching on EC2.
-- Application security.
-- Security group and NACL configurations.
-
-### Example: EC2
-
-| AWS Responsibility | Customer Responsibility |
-|---|---|
-| Physical server security | EC2 operating system security |
-| Data center security | OS patching |
-| Underlying hardware | Application security |
-| Physical networking | Security groups and NACLs |
-
-**Important:**
-- Responsibility changes depending on the AWS service.
-- For EC2, the customer manages the guest operating system.
-- For RDS, AWS manages more of the underlying database infrastructure, while the customer remains responsible for data, access and database configuration.
-
 # Important Differences
 
 ## GuardDuty vs Security Hub vs Inspector vs Macie
